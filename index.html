@@ -79,6 +79,113 @@ document.getElementById(id).style.display='block';
 document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
 btn.classList.add('active');
 }
+// TROUBLE SON SPORTS - FOOTBALL DATA
+const footballAPI =
+  "https://sportscore.com/api/widget/matches/?sport=football&limit=30";
+
+const liveArea = document.createElement("div");
+liveArea.id = "live-matches";
+liveArea.innerHTML = "<h2>Live Football Scores</h2>";
+document.getElementById("news").appendChild(liveArea);
+
+function createMatchCard(match) {
+  const card = document.createElement("div");
+  card.className = "card";
+
+  const title = document.createElement("h3");
+  title.textContent = `${match.home || "Home"} vs ${match.away || "Away"}`;
+
+  const score = document.createElement("p");
+  const hasScore =
+    match.home_score !== null &&
+    match.home_score !== undefined &&
+    match.away_score !== null &&
+    match.away_score !== undefined;
+
+  score.textContent = hasScore
+    ? `${match.home_score} - ${match.away_score}`
+    : "Score not available";
+
+  const details = document.createElement("p");
+  details.textContent =
+    `${match.competition || ""} • ${match.status_text || match.status || ""}`;
+
+  card.append(title, score, details);
+  return card;
+}
+
+async function updateFootball() {
+  try {
+    const response = await fetch(footballAPI);
+
+    if (!response.ok) throw new Error("Football data unavailable");
+
+    const data = await response.json();
+    const matches = data.matches || [];
+
+    liveArea.replaceChildren();
+
+    const heading = document.createElement("h2");
+    heading.textContent = "Live Football Scores";
+    liveArea.appendChild(heading);
+
+    const live = matches.filter(m => {
+      const s = String(m.status || "").toLowerCase();
+      return !["finished", "upcoming", "postponed", "cancelled"].includes(s)
+        && (s.includes("live") || s.includes("progress")
+        || s.includes("half") || s.includes("extra")
+        || s.includes("penalt") || m.live_minute != null);
+    });
+
+    const fixtures = matches.filter(m =>
+      String(m.status || "").toLowerCase() === "upcoming"
+    );
+
+    const results = matches.filter(m =>
+      String(m.status || "").toLowerCase() === "finished"
+    );
+
+    if (live.length === 0) {
+      const message = document.createElement("p");
+      message.textContent = "No live matches at the moment.";
+      liveArea.appendChild(message);
+    }
+
+    live.forEach(m => liveArea.appendChild(createMatchCard(m)));
+
+    const fixtureSection = document.getElementById("fixtures");
+    const resultSection = document.getElementById("results");
+
+    fixtureSection.querySelectorAll(".card").forEach(c => c.remove());
+    resultSection.querySelectorAll(".card").forEach(c => c.remove());
+
+    fixtures.forEach(m =>
+      fixtureSection.appendChild(createMatchCard(m))
+    );
+
+    results.forEach(m =>
+      resultSection.appendChild(createMatchCard(m))
+    );
+
+  } catch (error) {
+    liveArea.textContent =
+      "Unable to load football scores. Please try again later.";
+  }
+}
+
+updateFootball();
+setInterval(updateFootball, 60000);
+
+// SportScore attribution
+const credit = document.createElement("p");
+const creditLink = document.createElement("a");
+creditLink.href = "https://sportscore.com/";
+creditLink.textContent = "Powered by SportScore";
+creditLink.target = "_blank";
+creditLink.rel = "noopener";
+credit.appendChild(creditLink);
+document.querySelector("footer").appendChild(credit);
+
 </script>
 </body>
 </html>
