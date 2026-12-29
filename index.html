@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trouble Son Sports ⚡</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1020;color:white;font-family:Arial,sans-serif}
+header{background:#151d32;padding:25px 15px;text-align:center}
+.logo{font-size:28px;font-weight:bold;color:#ffc928}
+header p{color:#b8c4d9}
+nav{display:flex;justify-content:center;gap:10px;padding:15px;flex-wrap:wrap}
+button{background:#202c46;color:white;border:1px solid #344361;padding:12px 17px;border-radius:8px;font-weight:bold}
+button.active{background:#ffc928;color:#101525}
+main{max-width:750px;margin:auto;padding:15px}
+h2{color:#ffc928}
+.card{background:#17223a;padding:17px;border-radius:12px;margin:12px 0}
+.tag{color:#ffc928;font-size:12px;font-weight:bold}
+footer{text-align:center;color:#9ba8c0;padding:30px}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">TS ⚡ SPORTS</div>
+<p>Your home of football news, fixtures and results</p>
+</header>
+
+<nav>
+<button class="active" onclick="show('news',this)">News</button>
+<button onclick="show('fixtures',this)">Fixtures</button>
+<button onclick="show('results',this)">Results</button>
+</nav>
+
+<main>
+<section id="news">
+<h2>Latest Football News</h2>
+<div class="card">
+<span class="tag">WELCOME</span>
+<h3>Welcome to Trouble Son Sports!</h3>
+<p>Your destination for football updates, stories and match information.</p>
+</div>
+<div class="card">
+<h3>Football Around the World</h3>
+<p>Follow your favourite teams and stay informed about football.</p>
+</div>
+</section>
+
+<section id="fixtures" style="display:none">
+<h2>Upcoming Fixtures</h2>
+<div class="card">
+<h3>Sample Fixture</h3>
+<p>Team A vs Team B</p>
+<p>Match date and time: To be announced.</p>
+</div>
+</section>
+
+<section id="results" style="display:none">
+<h2>Match Results</h2>
+<div class="card">
+<h3>Sample Result</h3>
+<p>Team A 2 - 1 Team B</p>
+<p>Demonstration result, not a live match result.</p>
+</div>
+</section>
+</main>
+
+<footer>
+<p>© 2026 Trouble Son Sports ⚡</p>
+<p>Football News • Fixtures • Results</p>
+</footer>
+
+<script>
+function show(id,btn){
+document.querySelectorAll('main section').forEach(s=>s.style.display='none');
+document.getElementById(id).style.display='block';
+document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+btn.classList.add('active');
+}
+</script>
+</body>
+</html>
